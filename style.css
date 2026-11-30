@@ -1,0 +1,73 @@
+main {
+    margin: auto;
+    margin-top: 40px;
+    padding-bottom: 25px;
+    width: 40%;
+    max-width: 400px;
+    box-shadow: 10px 10px 10px lightgreen;
+    border: 1px solid green;
+    border-radius: 20px;
+    text-align: center;
+    color: green;
+}
+
+.valasztek {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+img {
+    height: 30%;
+    width: 30%;
+}
+
+#jatekter{
+    padding: 10px;
+}
+
+form {
+    margin: auto;
+    margin-top: 40px;
+    width: 40%;
+    max-width: 400px;
+    padding: 20px;
+    box-shadow: 10px 10px 10px black;
+    border: 2px solid black;
+    border-radius: 20px;
+    text-align: center;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+input, button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid black;
+    font-size: 16px;
+}
+
+button {
+    background-color: green;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkgreen;
+}
+
+#ujragomb {
+    display: block;
+    margin: 15px auto 0 auto;
+}
+
+#hiba{
+    color: red;
+    font-size: 25px;
+}
