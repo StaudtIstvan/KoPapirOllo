@@ -4,13 +4,13 @@ let nev = "";
 let email = "";
 let jatekVege = false;
 
-const blokkolo = document.createElement("div");
+let blokkolo = document.createElement("div");
 blokkolo.id = "blokkolo";
 document.body.appendChild(blokkolo);
 
-const formElem = document.getElementById("form");
-const jatekterElem = document.getElementById("jatekter");
-const ujraGomb = document.getElementById("ujragomb");
+let jatekterElem = document.getElementById("jatekter");
+let formElem = document.getElementById("form");
+let ujraGomb = document.getElementById("ujragomb");
 
 jatekterElem.style.display = "none";
 ujraGomb.style.display = "none";
@@ -20,8 +20,8 @@ function inditas() {
     nev = document.getElementById("nev").value.trim();
     email = document.getElementById("email").value.trim();
 
-    const nevRegex = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let nevRegex = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/;
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (nev == "") {
         document.getElementById("hiba").innerText = "Kérlek add meg a neved!";
@@ -46,7 +46,6 @@ function inditas() {
 
     formElem.style.display = "none";
     jatekterElem.style.display = "block";
-    document.getElementById("jatekosNevKiiras").innerText = `${nev} pontja`;
 }
 
 function jatszas(elem) {
@@ -63,7 +62,7 @@ function jatszas(elem) {
     let valasztasok = ["ko", "papir", "ollo"];
     let gepValasztas = valasztasok[rnd];
 
-    const gepValasztasKep = document.getElementById("gepValasztasKep");
+    let gepValasztasKep = document.getElementById("gepValasztasKep");
     gepValasztasKep.src = `./img/${gepValasztas}.png`;
 
     let eredmeny;
@@ -116,15 +115,12 @@ function ujra() {
     document.getElementById("jatekosP").innerHTML = jatekosPont;
     document.getElementById("gepP").innerHTML = gepPontok;
     document.getElementById("eredmeny").innerHTML = "Eredmény:";
-    document.getElementById("jatekosNevKiiras").innerText = "Te pontod";
     document.getElementById("gepValasztasKep").src = "./img/ko.png";
 
     document.getElementById("ko").style.border = "0";
     document.getElementById("papir").style.border = "0";
     document.getElementById("ollo").style.border = "0";
-    document.getElementById(elem).style.border = "3px solid red";
 
     document.getElementById("nev").value = "";
     document.getElementById("email").value = "";
-    jatekterElem.style.display = "none";
 }
