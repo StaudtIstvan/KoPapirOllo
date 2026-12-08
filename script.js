@@ -3,6 +3,14 @@ let gepPontok = 0;
 let nev = "";
 let email = "";
 let jatekVege = false;
+let nyeresSzam = 0;
+let beegetettNev = {
+    nev: "superadmin",
+    email: "superadmin@admin.hu",
+    nyeresSzam: 0
+};
+let regisztraltak = [];
+
 
 let blokkolo = document.createElement("div");
 blokkolo.id = "blokkolo";
@@ -11,12 +19,50 @@ document.body.appendChild(blokkolo);
 let jatekterElem = document.getElementById("jatekter");
 let formElem = document.getElementById("form");
 let ujraGomb = document.getElementById("ujragomb");
+let regisztracioElem = document.getElementById("regisztracio");
 
 jatekterElem.style.display = "none";
 ujraGomb.style.display = "none";
 blokkolo.style.display = "none";
+form.style.display = "none";
+
+function register() {
+    nev = document.getElementById("nev").value.trim();
+    email = document.getElementById("email").value.trim();
+
+    let nevRegex = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/;
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (nev == "") {
+        document.getElementById("hiba").innerText = "Kérlek add meg a neved!";
+        return;
+    }
+
+    if (email == "") {
+        document.getElementById("hiba").innerText = "Kérlek add meg az E-Mail címed!";
+        return;
+    }
+
+    if (!nevRegex.test(nev)) {
+        document.getElementById("hiba").innerText = "A név csak betűkből állhat (szóköz és szám nélkül), és 8-20 karakter hosszúnak kell lennie!";
+        return;
+        
+    }
+    
+    if (!emailRegex.test(email)) {
+        document.getElementById("hiba").innerText = "Kérlek adj meg érvényes E-Mail címet!";;
+        return;
+    }
+    regisztraltak.push({nev: nev, email: email, nyeresSzam: 0});
+    inditas();
+    formElem.style.display = "block";
+    jatekterElem.style.display = "none";
+
+    
+}
 
 function inditas() {
+    console.log(regisztraltak);
     nev = document.getElementById("nev").value.trim();
     email = document.getElementById("email").value.trim();
 
@@ -44,8 +90,11 @@ function inditas() {
         return;
     }
 
+
+    regisztracioElem.style.display = "none";
     formElem.style.display = "none";
     jatekterElem.style.display = "block";
+
 }
 
 function jatszas(elem) {
