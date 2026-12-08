@@ -21,6 +21,8 @@ let formElem = document.getElementById("form");
 let ujraGomb = document.getElementById("ujragomb");
 let regisztracioElem = document.getElementById("regisztracio");
 
+
+formElem.style.display = "block";
 jatekterElem.style.display = "none";
 ujraGomb.style.display = "none";
 blokkolo.style.display = "none";
@@ -57,12 +59,11 @@ function register() {
     inditas();
     formElem.style.display = "block";
     jatekterElem.style.display = "none";
-
-    
 }
 
 function inditas() {
-    console.log(regisztraltak);
+    if (nev && email && nyeresSzam == regisztraltak){
+
     nev = document.getElementById("nev").value.trim();
     email = document.getElementById("email").value.trim();
 
@@ -89,7 +90,7 @@ function inditas() {
         document.getElementById("hiba").innerText = "Kérlek adj meg érvényes E-Mail címet!";;
         return;
     }
-
+}
 
     regisztracioElem.style.display = "none";
     formElem.style.display = "none";
