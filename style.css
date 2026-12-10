@@ -68,6 +68,11 @@ button:hover {
     margin: 15px auto 0 auto;
 }
 
+#kijelentkezesgomb {
+    display: block;
+    margin: 15px auto 0 auto;
+}
+
 #hiba{
     color: red;
     font-size: 25px;

@@ -21,12 +21,12 @@ let formElem = document.getElementById("form");
 let ujraGomb = document.getElementById("ujragomb");
 let regisztracioElem = document.getElementById("regisztracio");
 
-
-formElem.style.display = "block";
+kijelentkezesgomb = document.getElementById("kijelentkezesgomb");
+formElem.style.display = "none";
 jatekterElem.style.display = "none";
 ujraGomb.style.display = "none";
 blokkolo.style.display = "none";
-form.style.display = "none";
+kijelentkezesgomb.style.display = "none";
 
 function register() {
     nev = document.getElementById("nev").value.trim();
@@ -56,13 +56,23 @@ function register() {
         return;
     }
     regisztraltak.push({nev: nev, email: email, nyeresSzam: 0});
+    document.getElementById("joregister").innerText = `Sikeres regisztráció!`;
+    
+
     inditas();
     formElem.style.display = "block";
     jatekterElem.style.display = "none";
+    ujraGomb.style.display = "none";
+    blokkolo.style.display = "none";
+
 }
 
 function inditas() {
-    if (nev && email && nyeresSzam == regisztraltak){
+ if(nev != regisztraltak[0].nev || email == regisztraltak[0].email){
+    document.getElementById("hiba").innerText = "Hibás név vagy E-Mail cím!";
+    return;
+}
+
 
     nev = document.getElementById("nev").value.trim();
     email = document.getElementById("email").value.trim();
@@ -90,7 +100,6 @@ function inditas() {
         document.getElementById("hiba").innerText = "Kérlek adj meg érvényes E-Mail címet!";;
         return;
     }
-}
 
     regisztracioElem.style.display = "none";
     formElem.style.display = "none";
@@ -138,10 +147,12 @@ function jatszas(elem) {
         jatekVege = true;
         blokkolo.style.display = "block";
         ujraGomb.style.display = "block";
+        kijelentkezesgomb.style.display = "block";
 
         if (jatekosPont == 10) {
+            nyeresSzam++;
             document.getElementById("nyertes").style.display = "block";
-            document.getElementById("nyertes").innerText = `Gratulálok ${nev}, te nyertél!`;
+            document.getElementById("nyertes").innerText = `Gratulálok ${nev}, te nyertél! Nyeres számod: ${nyeresSzam}`;
         } 
         else{
             document.getElementById("nyertes").style.display = "block";
@@ -173,4 +184,18 @@ function ujra() {
 
     document.getElementById("nev").value = "";
     document.getElementById("email").value = "";
+}
+
+function kijelentkezes() {
+    jatekosPont = 0;
+    gepPontok = 0;
+    nev = "";
+    email = "";
+    jatekVege = false;
+    kijelentkezesgomb.style.display = "none";
+    formElem.style.display = "block";
+    jatekterElem.style.display = "none";
+    blokkolo.style.display = "none";
+    ujraGomb.style.display = "none";
+
 }
